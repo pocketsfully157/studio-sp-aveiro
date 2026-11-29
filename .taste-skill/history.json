@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "bricolage",
+  "besley",
+  "figtree"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-11-29T02:19:51.168Z",
+   "seed": "62f21962"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-11-29T02:20:05.072Z",
+   "seed": "a0a1ac63"
+  }
+ ]
+}

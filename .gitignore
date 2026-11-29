@@ -52,3 +52,12 @@ next-env.d.ts
 
 # Vídeo de apresentação (gerado)
 brag-output/
+
+# Estado local da skill de design (capturas, perfis do Chrome)
+.taste-skill/shots/
+.taste-skill/chrome-*/
+.taste-skill/gate/
+.taste-skill/gate.json
+.taste-skill/build.done.json
+.taste-skill/found.json
+public/.taste-skill/
