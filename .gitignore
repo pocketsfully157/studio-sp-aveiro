@@ -49,3 +49,6 @@ next-env.d.ts
 .dev.vars*
 !.dev.vars.example
 *.tsbuildinfo
+
+# Vídeo de apresentação (gerado)
+brag-output/
