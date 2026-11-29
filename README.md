@@ -2,7 +2,7 @@
 
 Site do salão STUDIO SP (Aveiro) com marcação online e agenda da equipa.
 
-- **Site público** (`/`): serviços, equipa, horário e contactos. As clientes marcam online e veem só os horários realmente livres. Podem escolher a profissional ou «qualquer profissional».
+- **Site público** (`/`, HTML estático em `public/index.html`): serviços, equipa, horário e contactos. As clientes marcam online e veem só os horários realmente livres. Podem escolher a profissional ou «qualquer profissional».
 - **Gerir marcação** (`/marcacao/<código>`): link enviado à cliente para ver ou cancelar a marcação (até 24 h antes).
 - **Gestão** (`/gestao`, com login):
   - agenda por dia e por semana, filtrada por profissional e por serviço;
@@ -17,6 +17,8 @@ Stack: Next.js (via [vinext](https://github.com/cloudflare/vinext)) em Cloudflar
 
 | Onde | O quê |
 | --- | --- |
+| `public/index.html` | **Página inicial** em HTML estático, feita com o kit de design em `public/assets` (servida em `/` por `app/route.ts`) |
+| `app/marcar/` | Página de marcação online (o formulário React com horários livres) |
 | `lib/config.ts` | **Dados do salão**: contactos, equipa, serviços, preços, horários, feriados e regras de marcação |
 | `lib/schedule.ts` | Regras de horário partilhadas por site, gestão e servidor |
 | `lib/server/` | Base de dados, autenticação, marcações, avisos e lembretes |
@@ -92,3 +94,9 @@ Reveja também o texto de `app/privacidade/page.tsx` e a fotografia `public/salo
 ## Apresentação
 
 `/apresentacao` é a apresentação animada usada para mostrar o conceito. Não tem ligações a partir do site e pode ser removida.
+
+## Página inicial e fotografias
+
+A página inicial (`public/index.html`) foi feita com a skill de design *taste* (kit em `public/assets`), verificada por ela a 1440, 1024, 820, 768 e 390 px; as exceções aprovadas estão em `.taste-skill/waivers.json`. Ao mudar serviços, preços ou horário em `lib/config.ts`, atualize também o texto desta página.
+
+As 8 fotografias em `public/assets/img` são **provisórias** (Wikimedia Commons, créditos em `public/credits.html`). Substitua-as pelas do salão: a fachada ou a sala vista da porta (início), os lavatórios ou a receção (morada), uma manicura e uma tesoura (serviços), e quatro detalhes do trabalho (salão).

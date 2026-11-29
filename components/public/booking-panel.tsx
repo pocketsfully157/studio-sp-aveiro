@@ -5,7 +5,7 @@ import { CalendarCheck, Clock } from 'lucide-react';
 import { bookingRules, findService, findStaff, services, staff } from '../../lib/config';
 import { staffHours, type FreeStart } from '../../lib/schedule';
 import { addDays, dateLabel, time, today } from '../../lib/time';
-import { api, Modal } from '../modal';
+import { api } from '../modal';
 
 type Confirmation = { booking: { date: string; start: number; service: string; staff: string; name: string }; manageUrl: string };
 
@@ -20,8 +20,9 @@ function upcomingOpenDays(count: number) {
   return days;
 }
 
-export function BookingDialog({ initialService, onClose }: { initialService?: string; onClose: () => void }) {
-  const [serviceId, setServiceId] = useState(initialService ?? services[0].id);
+/** Formulário de marcação online, na página /marcar. */
+export function BookingPanel({ initialService }: { initialService?: string }) {
+  const [serviceId, setServiceId] = useState(services.some(s => s.id === initialService) ? initialService! : services[0].id);
   const [staffId, setStaffId] = useState('any');
   const [quickDays] = useState(() => upcomingOpenDays(10));
   const [date, setDate] = useState(() => quickDays[0] ?? today());
@@ -72,7 +73,8 @@ export function BookingDialog({ initialService, onClose }: { initialService?: st
   if (done) {
     const b = done.booking;
     return (
-      <Modal open onClose={onClose} label='Marcação confirmada' eyebrow='MARCAÇÃO CONFIRMADA'>
+      <section className='booking-card' aria-label='Marcação confirmada'>
+        <div className='modal-top'><div className='eyebrow'>MARCAÇÃO CONFIRMADA</div></div>
         <div className='confirmation'>
           <CalendarCheck size={34} strokeWidth={1.3} />
           <h2>Até breve, {b.name.split(' ')[0]}.</h2>
@@ -80,16 +82,19 @@ export function BookingDialog({ initialService, onClose }: { initialService?: st
           <p className='confirmation-when'>{dateLabel(b.date)} · {time(b.start)}</p>
           <p className='modal-intro'>Enviámos os detalhes para o seu contacto. Pode ver ou cancelar a marcação a qualquer momento:</p>
           <a className='primary wide' href={done.manageUrl}>Ver a minha marcação</a>
-          <button type='button' className='text-button centered' onClick={onClose}>Fechar</button>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a página inicial é HTML estático, não uma página Next */}
+          <a className='text-button centered' href='/'>Voltar ao site</a>
         </div>
-      </Modal>
+      </section>
     );
   }
 
   return (
-    <Modal open onClose={onClose} label='Marcar no STUDIO SP' eyebrow='MARCAÇÃO ONLINE'>
+    <section className='booking-card' aria-labelledby='booking-h'>
+      <div className='modal-top'><div className='eyebrow'>MARCAÇÃO ONLINE</div>{/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a página inicial é HTML estático */}
+        <a className='text-button' href='/'>Voltar ao site</a></div>
       <form onSubmit={e => { e.preventDefault(); submit(); }}>
-        <h2>Um momento só seu.</h2>
+        <h1 id='booking-h'>Marcar horário</h1>
         <label>Serviço
           <select value={serviceId} onChange={e => { setServiceId(e.target.value); setStaffId('any'); setStart(null); }}>
             {services.map(s => <option key={s.id} value={s.id}>{s.name} · {s.duration} min · {s.priceNote ?? `${s.price} €`}</option>)}
@@ -152,6 +157,6 @@ export function BookingDialog({ initialService, onClose }: { initialService?: st
         <button className='primary wide' disabled={saving || start === null}>{saving ? 'A confirmar…' : 'Confirmar marcação'}</button>
         <p className='fine-print'>Pagamento no salão. Pode cancelar até {bookingRules.cancelNoticeHours} h antes pelo link que vai receber.</p>
       </form>
-    </Modal>
+    </section>
   );
 }

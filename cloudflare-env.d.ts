@@ -15,3 +15,8 @@ declare namespace Cloudflare {
     TWILIO_WHATSAPP_FROM?: string;
   }
 }
+
+declare module '*?raw' {
+  const content: string;
+  export default content;
+}

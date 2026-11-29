@@ -159,3 +159,10 @@ dialog::backdrop{opacity:0}
   @starting-style{.toast{transform:translate(-50%,0)}}
 }
 .toast button:hover{background-color:transparent!important}
+
+/* Página de marcação (/marcar) */
+.booking-page{min-height:100vh;background:var(--paper);padding:32px 16px 64px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.booking-page>.brand{align-self:center}
+.booking-card{background:white;border:1px solid var(--line);border-radius:14px;padding:30px;width:560px;max-width:100%}
+.booking-card h1{font:400 32px 'Playfair Display Variable',Georgia,serif;margin:15px 0 12px}
+@media(max-width:420px){.booking-card{padding:22px}}

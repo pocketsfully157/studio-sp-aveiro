@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-PT" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDIO SP: salão de beleza na Av. Santa Joana, Aveiro</title>
+<meta name="description" content="Cabelo, unhas, rosto e massagens em Aveiro, com marcação online, confirmação por SMS e lembrete na véspera.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STUDIO SP: salão de beleza na Av. Santa Joana, Aveiro">
+<meta property="og:description" content="Cabelo, unhas, rosto e massagens em Aveiro, com marcação online.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f3f5">
+<!-- <link rel="canonical" href="https://www.studiosp.pt/"> quando o domínio estiver ativo -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f7f3f5; --p-surface: #ece4e9; --p-ink: #28232a; --p-muted: #645f65;
+  --p-accent: #59354e; --p-accent-ink: #f7f3f5; --p-action: #59354e; --p-action-ink: #f7f3f5;
+  --p-inv-bg: #28232a; --p-inv-surface: #342f36; --p-inv-ink: #f7f3f5; --p-inv-muted: #a19da1;
+  --p-inv-accent: #f7f3f5; --p-inv-accent-ink: #28232a; --p-inv-action: #f7f3f5; --p-inv-action-ink: #28232a;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* a morada em letra grande (sections.md, type moment "address") */
+  .type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-7); display: block; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+  @media (max-width: 1023px) { .type-moment { font-size: clamp(32px, 5.5vw, 48px); margin-bottom: var(--s-5); } }
+  .type-moment:hover { color: var(--action); }
+  /* a linha de cabeçalho: o h2 na linha da esquerda, a frase na linha do meio, alinhados pelo topo */
+  .head-row { align-items: start; margin-bottom: var(--s-8); }
+  .head-row > * { margin: 0; }
+  #salao .rows { margin-top: var(--s-7); }
+  @media (max-width: 1023px) { .head-row { margin-bottom: var(--s-6); row-gap: var(--s-3); } #salao .rows { display: none; } }
+  .footer__legal > span { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); }
+  /* serviços: fotografia alta e pequena no lado direito, pés alinhados */
+  #servicos .offer__photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--card-gap, 24px); align-items: end; }
+  #servicos .offer__photos > :first-child { grid-column: span 4; }
+  #servicos .offer__photos > :last-child { grid-column: span 2; }
+  #visit .hours { margin: 0; }
+  /* tablet: os dois grupos lado a lado, as duas fotografias numa linha por baixo */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #servicos .grid > .span-3 { grid-column: span 6; }
+    #servicos .offer__photos { grid-column: 1 / -1; margin-top: var(--s-6); gap: 24px; }
+    #servicos .offer__photos > * { grid-column: span 3 !important; }
+    #salao .grid > .pl-photo { grid-column: span 6; }
+    #servicos .offer__photos { align-items: start; }
+    #servicos .offer__photos > :last-child { --pl-r: .8 !important; }
+    .type-moment:hover { color: var(--action); }
+  /* a linha de cabeçalho: o h2 na linha da esquerda, a frase na linha do meio, alinhados pelo topo */
+  .head-row { align-items: start; margin-bottom: var(--s-8); }
+  .head-row > * { margin: 0; }
+  #salao .rows { margin-top: var(--s-7); }
+  @media (max-width: 1023px) { .head-row { margin-bottom: var(--s-6); row-gap: var(--s-3); } #salao .rows { display: none; } }
+  .footer__legal > span { display: grid; gap: 0; }
+  }
+  @media (max-width: 639px) {
+    #servicos .offer__photos { align-items: start; margin-top: var(--s-6); gap: 12px; }
+    #servicos .offer__photos { margin-top: var(--s-5); }
+    #servicos .offer__photos > * { grid-column: span 3 !important; --pl-r: 1 !important; }
+    #servicos .rows__name small { display: none; }
+    #servicos .head-row { margin-bottom: var(--s-5); }
+    #servicos .head-row > p { display: none; }
+    #visit .visit .btn--secondary { display: none; }
+    .footer--visit .closing__links .span-6.start-7 { display: none; }
+    .footer--visit .close__word { display: none; }
+    .type-moment { font-size: 32px; margin-bottom: var(--s-5); }
+    .type-moment:hover { color: var(--action); }
+  /* a linha de cabeçalho: o h2 na linha da esquerda, a frase na linha do meio, alinhados pelo topo */
+  .head-row { align-items: start; margin-bottom: var(--s-8); }
+  .head-row > * { margin: 0; }
+  #salao .rows { margin-top: var(--s-7); }
+  @media (max-width: 1023px) { .head-row { margin-bottom: var(--s-6); row-gap: var(--s-3); } #salao .rows { display: none; } }
+  .footer__legal > span { display: grid; gap: 0; }
+  }
+  .footer--visit .close__word { font-size: min(12vw, 170px); }
+  /* a faixa de detalhes: duas por linha no telemóvel (165 px) */
+  @media (max-width: 639px) { #salao .grid > .pl-photo { grid-column: span 6; } }
+</style>
+</head>
+<body>
+<!-- type: place (salão de beleza; as clientes vêm ao salão)
+     deal: hero place (impresso), nav nav-split, footer footer-visit, close close-word sem o nome (sem fotografia livre:
+     re-sorteio de close-photo), rhythm surface-pairs, buttons solid, mark dots, oferta tall-small, salão strip,
+     type moment address, rooms não usado; paleta: cores do próprio STUDIO SP (ameixa) via start.mjs brand;
+     letra: bricolage (primeira do sorteio)
+     moments: word-highlight na secção #marcacao (photo-chapters re-sorteado: não há fotografias para os capítulos) -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>STUDIO SP</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#servicos">Serviços</a></div>
+      <div class="nav__item"><a class="nav__link" href="#salao">Salão</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visita</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/marcar">Marcar horário</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill style="--ly-pos: 50% 55%">
+      <source media="(max-width: 639px)" srcset="assets/img/photo-f125486006-780x975.webp" width="780" height="975">
+      <img src="assets/img/photo-f125486006.webp" srcset="assets/img/photo-f125486006-500.webp 500w, assets/img/photo-f125486006-960.webp 960w, assets/img/photo-f125486006-1280.webp 1280w, assets/img/photo-f125486006.webp 1920w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 143vw, 100vw" width="1920" height="1079" alt="Interior de um salão de cabeleireiro com cadeiras, espelhos e bancadas iluminadas" fetchpriority="high" decoding="async" data-phone-fill data-source="stand-in" data-subject="salão">
+    </picture>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Salão de beleza na Av. Santa Joana</h1>
+        <p class="hero__lead">Cabelo, unhas e estética em Aveiro. <span data-assumed>Terça a sexta, das 9:00 às 19:00.</span></p>
+        <div class="btn-row"><a class="btn btn--primary" href="/marcar">Marcar horário</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="visit-h">Morada e horário</h2>
+      </div>
+      <a class="type-moment" href="https://www.openstreetmap.org/search?query=Avenida%20Santa%20Joana%2016%20Aveiro">Av. Santa Joana 16, Aveiro</a>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <div class="visit__cols">
+            <div class="visit__col stack-4">
+              <address class="visit__address">Av. Santa Joana 16<br>3810-329 Aveiro</address>
+              <p><a class="link" href="tel:+351938234126">938 234 126</a></p>
+              <a class="btn btn--secondary" href="https://www.openstreetmap.org/search?query=Avenida%20Santa%20Joana%2016%20Aveiro">Ver o caminho</a>
+            </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="Europe/Lisbon" data-assumed>
+                <dt data-days="tue-fri">Terça a sexta</dt><dd>9:00–19:00</dd>
+                <dt>Almoço</dt><dd>13:00–14:00</dd>
+                <dt data-days="sat">Sábado</dt><dd>10:00–14:00</dd>
+                <dt data-days="sun,mon">Domingo e segunda</dt><dd>Fechado</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.333">
+          <img src="assets/img/photo-f66692090.webp" srcset="assets/img/photo-f66692090-500.webp 500w, assets/img/photo-f66692090-960.webp 960w, assets/img/photo-f66692090.webp 1280w" sizes="(max-width: 639px) 125vw, (max-width: 1023px) 100vw, 588px" width="1280" height="962" alt="Lavatórios de cabeleireiro pretos sobre um móvel de madeira" loading="lazy" decoding="async" data-source="stand-in" data-subject="lavatórios">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="servicos" aria-labelledby="servicos-h">
+    <div class="wrap">
+      <div class="grid head-row">
+        <h2 class="span-6" id="servicos-h">Serviços e preços</h2>
+        <p class="span-6 start-7">A coloração e as madeixas variam com o comprimento do cabelo.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-3">
+          <p class="t-label">Cabelo</p>
+          <ul class="rows">
+            <li><span class="rows__name">Corte e brushing<small>60 min</small></span><span class="rows__value" data-assumed>35 €</span></li>
+            <li><span class="rows__name">Coloração e brushing<small>120 min</small></span><span class="rows__value" data-assumed>desde 65 €</span></li>
+            <li><span class="rows__name">Madeixas ou balayage<small>180 min</small></span><span class="rows__value" data-assumed>desde 85 €</span></li>
+          </ul>
+        </div>
+        <div class="span-3">
+          <p class="t-label">Unhas e estética</p>
+          <ul class="rows">
+            <li><span class="rows__name">Manicura gel<small>60 min</small></span><span class="rows__value" data-assumed>25 €</span></li>
+            <li><span class="rows__name">Ritual de rosto<small>60 min</small></span><span class="rows__value" data-assumed>45 €</span></li>
+            <li><span class="rows__name">Massagem relaxante<small>60 min</small></span><span class="rows__value" data-assumed>50 €</span></li>
+          </ul>
+        </div>
+        <div class="offer__photos span-6 start-7">
+          <a class="pl-photo m-zoom" style="--pl-r: .8" href="/marcar?servico=gel" aria-label="Marcar manicura gel">
+            <img src="assets/img/photo-f102310929.webp" srcset="assets/img/photo-f102310929-500.webp 500w, assets/img/photo-f102310929-960.webp 960w, assets/img/photo-f102310929.webp 1280w" sizes="(max-width: 1023px) 50vw, 400px" width="960" height="1280" alt="Mão com manicura francesa e uma unha decorada com brilho" loading="lazy" decoding="async" data-source="stand-in" data-subject="manicura">
+          </a>
+          <a class="pl-photo m-zoom" style="--pl-r: 1" href="/marcar?servico=corte" aria-label="Marcar corte e brushing">
+            <img src="assets/img/photo-f118131237.webp" srcset="assets/img/photo-f118131237-500.webp 500w, assets/img/photo-f118131237-960.webp 960w, assets/img/photo-f118131237.webp 1280w" sizes="(max-width: 1023px) 50vw, 180px" width="1280" height="1280" alt="Tesoura de cabeleireiro em aço damasco sobre fundo cinzento" loading="lazy" decoding="async" data-source="stand-in" data-subject="tesoura">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="salao" aria-labelledby="salao-h">
+    <div class="wrap">
+      <div class="grid head-row">
+        <h2 class="span-6" id="salao-h">Cabelo, unhas e rosto no mesmo salão</h2>
+        <p class="span-6 start-7">Corte, cor, manicura, rosto e massagem, cada um com a sua profissional.</p>
+      </div>
+      <div class="grid grid--top">
+        <a class="pl-photo m-zoom span-3" style="--pl-r: 1" href="/marcar?servico=corte" aria-label="Marcar corte">
+          <img src="assets/img/photo-f116670878.webp" srcset="assets/img/photo-f116670878-500.webp 500w, assets/img/photo-f116670878-960.webp 960w, assets/img/photo-f116670878.webp 1280w" sizes="(max-width: 639px) 75vw, 423px" width="1280" height="853" alt="Mãos de cabeleireiro a cortar cabelo com tesoura e pente" style="object-position: 68% 50%" loading="lazy" decoding="async" data-source="stand-in" data-subject="corte">
+        </a>
+        <a class="pl-photo m-zoom span-3" style="--pl-r: 1" href="/marcar?servico=cor" aria-label="Marcar coloração">
+          <img src="assets/img/photo-f102145816.webp" srcset="assets/img/photo-f102145816-500.webp 500w, assets/img/photo-f102145816-960.webp 960w, assets/img/photo-f102145816.webp 1280w" sizes="(max-width: 639px) 75vw, 423px" width="1280" height="853" alt="Escova de madeira sobre uma madeixa de cabelo loiro" loading="lazy" decoding="async" data-source="stand-in" data-subject="escova">
+        </a>
+        <a class="pl-photo m-zoom span-3" style="--pl-r: 1" href="/marcar?servico=gel" aria-label="Marcar manicura">
+          <img src="assets/img/photo-f109561078.webp" srcset="assets/img/photo-f109561078-500.webp 500w, assets/img/photo-f109561078-960.webp 960w, assets/img/photo-f109561078.webp 1280w" sizes="(max-width: 639px) 50vw, 376px" width="960" height="1280" alt="Frascos de verniz em tons de vermelho e rosa" style="object-position: 40% 60%" loading="lazy" decoding="async" data-source="stand-in" data-subject="vernizes">
+        </a>
+        <a class="pl-photo m-zoom span-3" style="--pl-r: 1" href="/marcar?servico=madeixas" aria-label="Marcar madeixas">
+          <img src="assets/img/photo-f118141964.webp" srcset="assets/img/photo-f118141964-500.webp 500w, assets/img/photo-f118141964-960.webp 960w, assets/img/photo-f118141964.webp 1280w" sizes="(max-width: 639px) 89vw, 502px" width="1280" height="719" alt="Tesoura de corte de cabelo sobre fundo cinzento escuro" loading="lazy" decoding="async" data-source="stand-in" data-subject="tesoura">
+        </a>
+      </div>
+      <div class="grid">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Pagamento</span><span class="rows__value">No salão</span></li>
+          <li><span class="rows__name">Cancelamento</span><span class="rows__value">Até 24 h antes, pelo link</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- word-highlight: uma frase de 12 a 40 palavras na sua própria secção, uma palavra forte em <strong> -->
+  <section class="section statement" id="marcacao" data-moment="word-highlight" aria-label="Marcação online">
+    <div class="wrap">
+      <p class="t-label">Marcação online</p>
+      <p class="mo-wh__text">Escolhe o serviço e vê só os horários livres, a qualquer hora. Recebe a confirmação por SMS, um <strong>lembrete na véspera</strong> e pode cancelar pelo link até 24 horas antes.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Marque o seu horário</h2><p class="t-lead">Online a qualquer hora, com confirmação imediata.</p></div>
+        <a class="btn btn--primary" href="/marcar">Marcar horário</a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">Av. Santa Joana 16, Aveiro</address>
+          <p><a class="link" href="tel:+351938234126">938 234 126</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Horário</h3>
+          <dl class="hours" data-tz="Europe/Lisbon" data-assumed>
+            <dt data-days="tue-fri">Terça a sexta</dt><dd>9:00–19:00</dd>
+                <dt>Almoço</dt><dd>13:00–14:00</dd>
+            <dt data-days="sat">Sábado</dt><dd>10:00–14:00</dd>
+            <dt data-days="sun,mon">Domingo e segunda</dt><dd>Fechado</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span><span>&copy; 2026 STUDIO SP</span> <a href="/privacidade">Privacidade</a> <a href="/informacao-legal">Informação legal</a> <a href="https://www.livroreclamacoes.pt/Inicio/">Livro de Reclamações</a> <a href="/entrar">Área da equipa</a></span>
+        <a class="credits" href="credits.html">Fotografias via Wikimedia Commons</a>
+      </div>
+      <p class="close__word" aria-hidden="true">STUDIO SP</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="/marcar">Marcar horário</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

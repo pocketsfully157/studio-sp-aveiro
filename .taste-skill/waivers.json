@@ -1,0 +1,7 @@
+[
+  { "check": "street-number", "target": "a.type-moment", "reason": "user confirmed: this is the salon's real website, so its real address from its Google Maps listing must be shown in full" },
+  { "check": "postcode", "target": "address.visit__address", "reason": "user confirmed: the salon's real postcode belongs on its own website" },
+  { "check": "phone-number", "target": "a.link", "reason": "user confirmed: the salon's real phone number from its Google Maps listing must be callable from its own website" },
+  { "check": "copy-headings", "target": "h2#visit-h", "reason": "Portuguese headings: 'Morada e horário' (address and opening hours) and 'Serviços e preços' (services and prices) are section nouns; the check reads English nouns only" },
+  { "check": "top-stagger", "target": "div.offer__photos", "reason": "sections.md tall-small composition sets the small photograph at the bottom with its foot level with the tall one, so their tops differ by design" }
+]

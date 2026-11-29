@@ -71,7 +71,7 @@ export const openingHours: WeeklyHours = {
   3: [morning, afternoon],
   4: [morning, afternoon],
   5: [morning, afternoon],
-  6: [[h(9), h(14)]],
+  6: [[h(10), h(14)]],
 };
 
 /** Dias em que o salão está fechado (feriados, férias), formato AAAA-MM-DD. */
@@ -113,6 +113,7 @@ export const staff: Staff[] = [
 export const services: Service[] = [
   { id: 'corte', name: 'Corte e brushing', category: 'Cabelo', duration: 60, price: 35, staff: ['sofia', 'beatriz'] },
   { id: 'cor', name: 'Coloração e brushing', category: 'Cabelo', duration: 120, price: 65, priceNote: 'desde 65 €', staff: ['sofia', 'beatriz'] },
+  { id: 'madeixas', name: 'Madeixas ou balayage', category: 'Cabelo', duration: 180, price: 85, priceNote: 'desde 85 €', staff: ['sofia', 'beatriz'] },
   { id: 'gel', name: 'Manicura gel', category: 'Manicura', duration: 60, price: 25, staff: ['ines'] },
   { id: 'facial', name: 'Ritual de rosto', category: 'Estética', duration: 60, price: 45, staff: ['mariana'] },
   { id: 'massagem', name: 'Massagem relaxante', category: 'Massagens', duration: 60, price: 50, staff: ['mariana'] },
